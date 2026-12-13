@@ -1,0 +1,17 @@
+{
+  "name": "Chess Coach GM",
+  "short_name": "Chess Coach",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#101827",
+  "theme_color": "#101827",
+  "description": "Bilingual Stockfish chess trainer",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827"><meta name="description" content="Chess Coach GM — Stockfish chess trainer">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css"><title>Chess Coach GM</title>
+</head>
+<body>
+<header><div class="brand"><span class="logo">♞</span><div><b>CHESS COACH GM</b><small>Stockfish training</small></div></div><button id="langBtn" class="ghost">فارسی / EN</button></header>
+<main>
+<section class="board-wrap">
+ <div class="board-top"><span id="turnLabel">Choose a side to start</span><span id="engineState" class="pill">Engine loading…</span></div>
+ <div id="board" class="board" aria-label="Chess board"></div>
+ <div class="board-bottom"><span id="orientation">White at bottom</span><span id="gameState"></span></div>
+</section>
+<section class="panel">
+ <div class="row"><button id="whiteBtn" class="primary">Play White</button><button id="blackBtn">Play Black</button><button id="newBtn">New</button></div>
+ <label class="label" for="elo">Engine strength <strong id="eloValue">2400 Elo</strong></label>
+ <input id="elo" type="range" min="600" max="3200" step="50" value="2400">
+ <label class="check"><input id="maxStrength" type="checkbox"> Maximum Strength (no Elo limit)</label>
+ <label class="label" for="depth">Analysis depth</label><input id="depth" type="number" min="8" max="30" value="14">
+ <div class="row"><button id="analyzeBtn">Analyze</button><button id="undoBtn">Undo</button></div>
+ <label class="label" for="fen">FEN position</label><input id="fen" type="text" placeholder="Paste FEN here">
+ <button id="loadFenBtn">Load FEN</button>
+ <div class="analysis">
+  <h3>Analysis</h3><p id="status">Choose White or Black, then start.</p>
+  <div class="result"><span>Best move</span><b id="bestMove">—</b></div>
+  <div class="result"><span>Evaluation (White)</span><b id="evaluation">—</b></div>
+  <div id="lines" class="lines">Top lines will appear here.</div>
+ </div>
+ <p class="note">The engine analyzes your turn and suggests a move. You make the move yourself.</p>
+</section>
+</main>
+<footer>Chess Coach GM · Independent chess trainer · Stockfish runs in your browser</footer>
+<script type="module" src="app.js"></script>
+</body></html>
