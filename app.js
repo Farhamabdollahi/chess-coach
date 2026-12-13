@@ -39,7 +39,7 @@ function start(color){playerColor=color;game=new Chess();started=true;selected=n
 function createEngine(){
  const workerCode=`self.Module={locateFile:(p)=>'https://cdn.jsdelivr.net/npm/stockfish@17.1.0/bin/'+p};importScripts('https://cdn.jsdelivr.net/npm/stockfish@17.1.0/bin/stockfish-17.1-lite-single-03e3232.js');`;
  try{
-  const blob=new Blob([workerCode],{type:"text/javascript"});engine=new Worker(URL.createObjectURL(blob));
+const workerCode=`self.Module={locateFile:(p)=>'https://cdn.jsdelivr.net/npm/stockfish@17.1.0/src/'+p};importScripts('https://cdn.jsdelivr.net/npm/stockfish@17.1.0/src/stockfish-17.1-lite-single-03e3232.js');`;
   engine.onmessage=e=>onEngineLine(String(e.data));
   engine.onerror=()=>{$("engineState").textContent=t("engineFail");$("engineState").classList.add("error");};
   engine.postMessage("uci");
